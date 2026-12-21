@@ -26,7 +26,7 @@ const slice = createSlice({
     selectProject(state,{payload}:PayloadAction<string>){
       if(projectsFor(state.projects,state.user).some(p=>p.id===payload)) state.project=payload
     },
-    apply(state,{payload:m}:PayloadAction<Mutation>){
+    apply(state:PortalState,{payload:m}:PayloadAction<Mutation>){
       if(m.user!==state.user || m.project!==state.project) return
       const p=state.projects.find(p=>p.id===m.project)
       const d=p?.deliveries.find(d=>d.id===m.item)
