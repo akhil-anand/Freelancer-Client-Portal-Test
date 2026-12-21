@@ -1,12 +1,18 @@
 import type { NextConfig } from "next";
 
+const pagesPath = process.env.PAGES_BASE_PATH;
 const nextConfig: NextConfig = {
-  /* config options here */
+  ...(pagesPath !== undefined && {
+    output: "export" as const,
+    basePath: pagesPath,
+    trailingSlash: true,
+    images: { unoptimized: true },
+  }),
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: pagesPath === undefined,
+  partialPrefetching: pagesPath === undefined,
   turbopack: {
     rules: {
       "*.css": {
